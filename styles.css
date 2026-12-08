@@ -336,7 +336,6 @@ a {
 .faq summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
     min-height: 56px;
     padding: 0.75rem 0;
@@ -349,14 +348,16 @@ a {
     display: none;
 }
 
-.faq summary::after {
+.faq summary::before {
     content: '+';
+    flex: none;
+    width: 1rem;
     color: var(--primary);
     font-size: 1.4rem;
     font-weight: 400;
 }
 
-.faq details[open] summary::after {
+.faq details[open] summary::before {
     content: '−';
 }
 
