@@ -206,6 +206,13 @@ a {
     cursor: pointer;
 }
 
+.hora:disabled {
+    background-color: var(--border);
+    color: var(--text-muted);
+    text-decoration: line-through;
+    cursor: default;
+}
+
 #agendar-btn {
     margin-top: 24px;
 }

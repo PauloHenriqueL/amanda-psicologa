@@ -110,7 +110,7 @@ test('D001_CA7 página carrega sem erro no console', async ({ page }) => {
   expect(erros).toEqual([]);
 });
 
-test('D007_CA1 calendário mostra só segunda, quarta e sexta e monta o WhatsApp com dia e horário', async ({ page }) => {
+test('D007_CA1 calendário mostra só os dias de atendimento e monta o WhatsApp com dia e horário', async ({ page }) => {
   await page.goto('/');
 
   const botao = page.locator('#agendar-btn');
@@ -118,12 +118,26 @@ test('D007_CA1 calendário mostra só segunda, quarta e sexta e monta o WhatsApp
 
   const dias = await page.locator('#cal-dias button.cal-dia:not([disabled])').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label')));
   expect(dias.length).toBeGreaterThan(0);
-  expect(dias.every((rotulo) => /^(segunda|quarta|sexta)-feira/.test(rotulo))).toBe(true);
+  expect(dias.every((rotulo) => /^((segunda|terça|quarta|quinta|sexta)-feira|sábado)/.test(rotulo))).toBe(true);
 
   await page.locator('#cal-dias button.cal-dia:not([disabled])').first().click();
   await page.getByRole('button', { name: '09:00' }).click();
 
   const href = await botao.getAttribute('href');
   expect(href).toContain('wa.me/5531974002976');
-  expect(decodeURIComponent(href)).toMatch(/Quero marcar uma sessão para (segunda|quarta|sexta)-feira, \d+\/\d+ às 09:00\./);
+  expect(decodeURIComponent(href)).toMatch(/Quero marcar uma sessão para ((segunda|terça|quarta|quinta|sexta)-feira|sábado), \d+\/\d+ às 09:00\./);
+});
+
+test('D008_CA1 horário ocupado na agenda aparece desativado', async ({ page }) => {
+  const amanha = new Date();
+  amanha.setDate(amanha.getDate() + 1);
+  while (amanha.getDay() === 0) amanha.setDate(amanha.getDate() + 1);
+  const dia = `${amanha.getFullYear()}-${String(amanha.getMonth() + 1).padStart(2, '0')}-${String(amanha.getDate()).padStart(2, '0')}`;
+  await page.route('**/agenda-ocupada.json', (rota) => rota.fulfill({ json: [`${dia} 08:00`] }));
+
+  await page.goto('/');
+  await page.locator('#cal-dias button.cal-dia:not([disabled])').first().click();
+
+  await expect(page.getByRole('button', { name: '08:00, ocupado' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '09:00' })).toBeEnabled();
 });

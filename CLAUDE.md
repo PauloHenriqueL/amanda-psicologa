@@ -32,6 +32,8 @@ npm test                       # o mesmo, direto
 `index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem framework nem biblioteca; o único JS é o script pequeno do calendário de agendamento, sem dependência externa.
 `_config.yml` lista o que o GitHub Pages não publica.
 
+**Agenda ocupada:** `agenda-ocupada.json` é uma lista de horários já marcados, no formato `"AAAA-MM-DD HH:MM"` (ex.: `["2026-12-09 09:00"]`). O calendário mostra esses horários em cinza. Quem confirma uma sessão pelo WhatsApp acrescenta o horário aqui. Só horários reais: nada de marcar horário livre como ocupado.
+
 ## Ambientes
 
 - Local: porta 4173 · Produção: https://paulohenriquel.github.io/amanda-psicologa/

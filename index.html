@@ -32,6 +32,14 @@
         "url": "https://paulohenriquel.github.io/amanda-psicologa/",
         "image": "https://paulohenriquel.github.io/amanda-psicologa/img/og.jpg",
         "telephone": "+55-31-97400-2976",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Praça Cairo, 44",
+            "addressLocality": "Belo Horizonte",
+            "addressRegion": "MG",
+            "postalCode": "30330-280",
+            "addressCountry": "BR"
+        },
         "areaServed": { "@type": "City", "name": "Belo Horizonte" },
         "founder": {
             "@type": "Person",
@@ -134,7 +142,7 @@
             <div class="section-content">
                 <p class="label">Agendamento</p>
                 <h2 class="section-title">Escolha um dia e um horário</h2>
-                <p>Atendimentos às segundas, quartas e sextas, das 8h às 12h. Ao clicar em Agendar, você abre o WhatsApp da Amanda com a mensagem pronta. O horário é um pedido: ela confirma pelo WhatsApp.</p>
+                <p>Atendimento de segunda a sexta, das 8h às 20h, e aos sábados, das 8h às 12h, presencial ou online. Horários em cinza já estão ocupados. Ao clicar em Agendar, você abre o WhatsApp da Amanda com a mensagem pronta. O horário é um pedido: ela confirma pelo WhatsApp.</p>
                 <div class="calendario" id="calendario">
                     <div class="cal-cabecalho">
                         <button type="button" class="cal-nav" id="mes-anterior" aria-label="Mês anterior">&lsaquo;</button>
@@ -232,7 +240,7 @@
                     </details>
                     <details>
                         <summary>Onde é o atendimento?</summary>
-                        <p>Em Belo Horizonte, na Rua dos Timbiras, 1940, bairro Lourdes.</p>
+                        <p>Presencial em Belo Horizonte, na Praça Cairo, 44, bairro Santo Antônio, ou online.</p>
                     </details>
                 </div>
             </div>
@@ -257,8 +265,8 @@
                     </a>
                 </div>
                 <address class="address">
-                    <strong>Atendimento presencial</strong>
-                    Rua dos Timbiras, 1940 · Lourdes · Belo Horizonte, MG
+                    <strong>Atendimento presencial e online</strong>
+                    Praça Cairo, 44 · Santo Antônio · Belo Horizonte, MG
                 </address>
             </div>
         </section>
@@ -277,8 +285,15 @@
         (function () {
             var DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
             var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-            var ATENDE = [1, 3, 5];
-            var HORAS = ['08:00', '09:00', '10:00', '11:00', '12:00'];
+            function faixa(inicio, fim) {
+                var horas = [];
+                for (var h = inicio; h <= fim; h++) {
+                    horas.push(String(h).padStart(2, '0') + ':00');
+                }
+                return horas;
+            }
+            var HORARIOS = { 1: faixa(8, 19), 2: faixa(8, 19), 3: faixa(8, 19), 4: faixa(8, 19), 5: faixa(8, 19), 6: faixa(8, 11) };
+            var ocupados = [];
 
             var hoje = new Date();
             hoje.setHours(0, 0, 0, 0);
@@ -292,6 +307,16 @@
             var rotuloDia = document.getElementById('dia-escolhido');
             var listaHoras = document.getElementById('lista-horarios');
             var botao = document.getElementById('agendar-btn');
+
+            function chave(data, h) {
+                return data.getFullYear() + '-' + String(data.getMonth() + 1).padStart(2, '0') + '-' + String(data.getDate()).padStart(2, '0') + ' ' + h;
+            }
+
+            function livres(data) {
+                return (HORARIOS[data.getDay()] || []).filter(function (h) {
+                    return ocupados.indexOf(chave(data, h)) === -1;
+                });
+            }
 
             function rotular(data) {
                 return DIAS_SEMANA[data.getDay()] + ', ' + data.getDate() + '/' + (data.getMonth() + 1);
@@ -317,11 +342,17 @@
                 listaHoras.innerHTML = '';
                 if (!escolhido) return;
                 rotuloDia.textContent = 'Horários para ' + rotular(escolhido) + ':';
-                HORAS.forEach(function (h) {
+                HORARIOS[escolhido.getDay()].forEach(function (h) {
                     var b = document.createElement('button');
                     b.type = 'button';
                     b.className = 'hora';
                     b.textContent = h;
+                    if (ocupados.indexOf(chave(escolhido, h)) !== -1) {
+                        b.disabled = true;
+                        b.setAttribute('aria-label', h + ', ocupado');
+                        listaHoras.appendChild(b);
+                        return;
+                    }
                     b.setAttribute('aria-pressed', String(h === hora));
                     b.addEventListener('click', function () {
                         hora = h;
@@ -346,7 +377,7 @@
                     b.type = 'button';
                     b.className = 'cal-dia';
                     b.textContent = d;
-                    var disponivel = data > hoje && ATENDE.indexOf(data.getDay()) !== -1;
+                    var disponivel = data > hoje && livres(data).length > 0;
                     b.disabled = !disponivel;
                     b.setAttribute('aria-label', rotular(data));
                     b.setAttribute('aria-pressed', String(!!escolhido && data.getTime() === escolhido.getTime()));
@@ -376,6 +407,15 @@
 
             desenhar();
             atualizarBotao();
+
+            fetch('agenda-ocupada.json')
+                .then(function (resposta) { return resposta.ok ? resposta.json() : []; })
+                .then(function (lista) {
+                    ocupados = lista;
+                    desenhar();
+                    mostrarHoras();
+                })
+                .catch(function () {});
         })();
     </script>
 </body>

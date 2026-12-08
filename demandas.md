@@ -4,7 +4,7 @@
 Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-—
+- D-008 Horários iguais aos do Google (seg a sex 8h às 20h, sáb 8h às 12h), horários ocupados em cinza lidos de `agenda-ocupada.json`, endereço Praça Cairo, 44 (Santo Antônio) e atendimento online. **Próximo passo:** merge com CI verde.
 
 ## Fila (em ordem)
 - D-003 Medição de cliques no WhatsApp e página de privacidade
@@ -24,6 +24,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
 - D-007 Agendamento por calendário no site — PR #4 — 2026-12-08
 
 ## Decisões
+- 2026-12-08 Horário ocupado é marcado à mão em `agenda-ocupada.json` depois que a Amanda confirma pelo WhatsApp. Clicar em Agendar não bloqueia o horário (a pessoa pode não mandar a mensagem) e o site é estático. Recusado: marcar horários livres como ocupados para parecer movimento, porque engana o paciente.
 - 2026-12-08 Agendamento: calendário fixo (segunda, quarta e sexta, 8h às 12h) que só monta a mensagem do WhatsApp; sem agenda real, sem coletar dado. Exige um script pequeno, e o CLAUDE.md passou a permitir só esse JS.
 - 2026-12-08 O site divulga só avaliação, mas não nega psicoterapia: a Amanda continua atendendo em terapia fora do site.
 - 2026-12-08 Branch de trabalho: `main`, que é a que o GitHub Pages publica (`master` é a branch padrão do repo, mas está parada no commit inicial).
