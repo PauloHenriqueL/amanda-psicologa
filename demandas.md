@@ -5,7 +5,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
 
 ## Em andamento
 ### D-000 Adoção do kit
-- Branch: d000-adocao-kit · PR: a abrir
+- Branch: d000-adocao-kit · PR: #1 (aberto)
 - Feito: Playwright Test, CI, `scripts/checar-rapido`, `CLAUDE.md`, `REVIEW.md`, `_config.yml`.
 - **Próximo passo:** aprovação do PR pelo Paulo (merge em `main` publica o site).
 - Bloqueio: —
