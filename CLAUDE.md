@@ -29,7 +29,7 @@ npm test                       # o mesmo, direto
 
 ## Arquitetura
 
-`index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem JS.
+`index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem framework nem biblioteca; o único JS é o script pequeno do calendário de agendamento, sem dependência externa.
 `_config.yml` lista o que o GitHub Pages não publica.
 
 ## Ambientes

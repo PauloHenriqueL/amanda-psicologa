@@ -123,6 +123,98 @@ a {
     color: var(--bg-dark);
 }
 
+.calendario {
+    max-width: 420px;
+    margin-top: 24px;
+}
+
+.cal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    text-transform: capitalize;
+}
+
+.cal-nav {
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--primary);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.cal-grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.cal-semana span {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.cal-dia {
+    aspect-ratio: 1;
+    background-color: var(--bg-darker);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cal-dia:disabled {
+    color: var(--border);
+    cursor: default;
+}
+
+.cal-dia[aria-pressed="true"],
+.hora[aria-pressed="true"] {
+    background-color: var(--primary);
+    color: var(--bg-dark);
+    border-color: var(--primary);
+}
+
+.horarios {
+    margin-top: 24px;
+}
+
+.horarios[hidden] {
+    display: none;
+}
+
+.horarios-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.hora {
+    padding: 10px 16px;
+    background-color: var(--bg-darker);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#agendar-btn {
+    margin-top: 24px;
+}
+
+.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
 .btn-primary:hover {
     background-color: var(--primary-light);
 }
