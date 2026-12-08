@@ -4,7 +4,7 @@
 Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-- D-007 Agendamento por calendário no site (segunda, quarta e sexta, 8h às 12h; o botão abre o WhatsApp com dia e horário). Código e testes prontos; PR aberto. **Próximo passo:** merge depois que a Amanda aprovar o texto e os horários (`../docs/aprovacao/08-aprovacao-agendamento.md`).
+—
 
 ## Fila (em ordem)
 - D-003 Medição de cliques no WhatsApp e página de privacidade
@@ -21,6 +21,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
 - D-000 Adoção do kit — PR #1 — 2026-12-08
 - D-001 Reposicionamento em avaliação neuropsicológica — PR #2 — 2026-12-08
 - D-006 Remove a frase "Não realizo psicoterapia" — PR #3 — 2026-12-08
+- D-007 Agendamento por calendário no site — PR #4 — 2026-12-08
 
 ## Decisões
 - 2026-12-08 Agendamento: calendário fixo (segunda, quarta e sexta, 8h às 12h) que só monta a mensagem do WhatsApp; sem agenda real, sem coletar dado. Exige um script pequeno, e o CLAUDE.md passou a permitir só esse JS.
