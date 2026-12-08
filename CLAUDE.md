@@ -29,8 +29,8 @@ npm test                       # o mesmo, direto
 
 ## Arquitetura
 
-`index.html` (conteúdo e dados estruturados), `styles.css`, `script.js`,
-`img/`. `_config.yml` lista o que o GitHub Pages não publica.
+`index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem JS.
+`_config.yml` lista o que o GitHub Pages não publica.
 
 ## Ambientes
 
