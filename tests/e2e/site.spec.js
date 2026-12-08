@@ -29,7 +29,15 @@ test('D001_CA2 nome completo e CRP no cabeçalho e no rodapé', async ({ page })
 test('D001_CA3 só avaliação é oferecida e o texto respeita o Art. 20', async ({ page }) => {
   await page.goto('/');
 
-  const texto = await page.locator('body').innerText();
+  // textContent, não innerText: innerText ignora as respostas das perguntas fechadas.
+  const texto = await page.evaluate(() =>
+    [
+      document.title,
+      document.body.textContent,
+      document.querySelector('script[type="application/ld+json"]').textContent,
+      ...Array.from(document.querySelectorAll('meta[content]'), (meta) => meta.content),
+    ].join('\n'),
+  );
   expect(texto.match(/psicoterapia/gi)).toHaveLength(1);
   await expect(page.locator('#profissionais')).toContainText('Não realizo psicoterapia');
   expect(texto).not.toMatch(/supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma/i);
