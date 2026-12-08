@@ -4,7 +4,7 @@
 Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-- D-008 Horários iguais aos do Google (seg a sex 8h às 20h, sáb 8h às 12h), horários ocupados em cinza lidos de `agenda-ocupada.json`, endereço Praça Cairo, 44 (Santo Antônio) e atendimento online. **Próximo passo:** merge com CI verde.
+- D-008 Horários iguais aos do Google (seg a sex 8h às 20h, sáb 8h às 12h), horários ocupados em cinza lidos de `agenda-ocupada.json`, bairro Santo Antônio sem rua nem número (é a casa da Amanda) e atendimento online. **Próximo passo:** merge com CI verde.
 
 ## Fila (em ordem)
 - D-003 Medição de cliques no WhatsApp e página de privacidade
