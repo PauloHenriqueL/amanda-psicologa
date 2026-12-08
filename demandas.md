@@ -5,7 +5,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
 
 ## Em andamento
 ### D-001 Reposicionamento em avaliação neuropsicológica
-- Branch: d001-reposicionamento-avaliacao (sobre d000-adocao-kit) · PR: a abrir
+- Branch: d001-reposicionamento-avaliacao (sobre d000-adocao-kit) · PR: #2 (aberto)
 - Critérios de aceite (um teste E2E cada, em `tests/e2e/site.spec.js`, desktop e mobile):
   - CA1: dado um visitante, quando a página abre, então há um link de WhatsApp visível sem rolar, e todo link de WhatsApp leva ao número da Amanda com mensagem sobre avaliação neuropsicológica.
   - CA2: o cabeçalho e o rodapé mostram nome completo, "Psicóloga" e CRP 04/84772.
@@ -15,7 +15,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
   - CA6: telefone e e-mail são links; a foto tem dimensões declaradas e menos de 80 KB.
   - CA7: a página carrega sem erro no console.
 - Feito: conteúdo, CSS mobile-first, SEO, foto WebP, remoção do JS e das sobras do template; 14 testes passando.
-- **Próximo passo:** revisão e abertura do PR.
+- **Próximo passo:** aprovação do Paulo; merge do #1 e depois do #2 em `main` (publica o site).
 - Bloqueio: —
 
 ## Fila (em ordem)
