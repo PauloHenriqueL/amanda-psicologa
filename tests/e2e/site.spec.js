@@ -45,9 +45,8 @@ test('D001_CA3 só avaliação é oferecida e o texto respeita o Art. 20', async
       ...Array.from(document.querySelectorAll('meta[content]'), (meta) => meta.content),
     ].join('\n'),
   );
-  expect(texto.match(/psicoterapia/gi)).toHaveLength(1);
-  await expect(page.locator('#profissionais')).toContainText('Não realizo psicoterapia');
-  expect(texto).not.toMatch(/supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma/i);
+  await expect(page.locator('#profissionais')).toContainText('segue em acompanhamento com quem o encaminhou');
+  expect(texto).not.toMatch(/psicoterapia|supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma/i);
 });
 
 test('D001_CA4 título, descrição, dados estruturados, robots e sitemap', async ({ page, request }) => {
