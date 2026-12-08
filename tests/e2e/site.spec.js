@@ -21,7 +21,7 @@ test('D001_CA1 WhatsApp aparece na primeira tela e abre com mensagem sobre a ava
 
   const links = await page.locator('a[href*="wa.me"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(links.filter((link) => link === WHATSAPP_PACIENTE)).toHaveLength(4);
-  expect(links.filter((link) => link !== WHATSAPP_PACIENTE)).toEqual([WHATSAPP_PROFISSIONAL]);
+  expect(links.filter((link) => link !== WHATSAPP_PACIENTE && !link.includes(encodeURIComponent('Quero marcar uma sessão')))).toEqual([WHATSAPP_PROFISSIONAL]);
 });
 
 test('D001_CA2 nome completo e CRP no cabeçalho e no rodapé', async ({ page }) => {
@@ -108,4 +108,22 @@ test('D001_CA7 página carrega sem erro no console', async ({ page }) => {
 
   await expect(page.locator('h1')).toBeVisible();
   expect(erros).toEqual([]);
+});
+
+test('D007_CA1 calendário mostra só segunda, quarta e sexta e monta o WhatsApp com dia e horário', async ({ page }) => {
+  await page.goto('/');
+
+  const botao = page.locator('#agendar-btn');
+  await expect(botao).toHaveAttribute('aria-disabled', 'true');
+
+  const dias = await page.locator('#cal-dias button.cal-dia:not([disabled])').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label')));
+  expect(dias.length).toBeGreaterThan(0);
+  expect(dias.every((rotulo) => /^(segunda|quarta|sexta)-feira/.test(rotulo))).toBe(true);
+
+  await page.locator('#cal-dias button.cal-dia:not([disabled])').first().click();
+  await page.getByRole('button', { name: '09:00' }).click();
+
+  const href = await botao.getAttribute('href');
+  expect(href).toContain('wa.me/5531974002976');
+  expect(decodeURIComponent(href)).toMatch(/Quero marcar uma sessão para (segunda|quarta|sexta)-feira, \d+\/\d+ às 09:00\./);
 });
