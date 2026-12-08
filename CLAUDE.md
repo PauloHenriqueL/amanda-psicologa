@@ -4,7 +4,7 @@
 
 Site de uma página da psicóloga Amanda Soares Alves (CRP 04/84772), em Belo
 Horizonte. Apresenta a avaliação neuropsicológica e leva o visitante ao
-WhatsApp. HTML, CSS e JS estáticos, sem build. Fica de fora: agendamento
+WhatsApp. HTML e CSS estáticos, sem build. Fica de fora: agendamento
 online, área de paciente, blog.
 
 ## Comandos
@@ -29,8 +29,8 @@ npm test                       # o mesmo, direto
 
 ## Arquitetura
 
-`index.html` (conteúdo e dados estruturados), `styles.css`, `script.js`,
-`img/`. `_config.yml` lista o que o GitHub Pages não publica.
+`index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem JS.
+`_config.yml` lista o que o GitHub Pages não publica.
 
 ## Ambientes
 

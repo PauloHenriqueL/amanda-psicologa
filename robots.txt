@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paulohenriquel.github.io/amanda-psicologa/sitemap.xml
