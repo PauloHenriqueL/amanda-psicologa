@@ -4,7 +4,7 @@
 Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-- D-008 Horários iguais aos do Google (seg a sex 8h às 20h, sáb 8h às 12h), horários ocupados em cinza lidos de `agenda-ocupada.json`, bairro Santo Antônio sem rua nem número (é a casa da Amanda) e atendimento online. **Próximo passo:** merge com CI verde.
+—
 
 ## Fila (em ordem)
 - D-003 Medição de cliques no WhatsApp e página de privacidade
@@ -22,6 +22,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
 - D-001 Reposicionamento em avaliação neuropsicológica — PR #2 — 2026-12-08
 - D-006 Remove a frase "Não realizo psicoterapia" — PR #3 — 2026-12-08
 - D-007 Agendamento por calendário no site — PR #4 — 2026-12-08
+- D-008 Horários do Google, horários ocupados e bairro no lugar do endereço — PR #5 — 2026-12-08
 
 ## Decisões
 - 2026-12-08 Horário ocupado é marcado à mão em `agenda-ocupada.json` depois que a Amanda confirma pelo WhatsApp. Clicar em Agendar não bloqueia o horário (a pessoa pode não mandar a mensagem) e o site é estático. Recusado: marcar horários livres como ocupados para parecer movimento, porque engana o paciente.
