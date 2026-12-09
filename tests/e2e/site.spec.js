@@ -4,7 +4,7 @@ const NOME = 'Amanda Soares Alves';
 const CRP = 'CRP 04/84772';
 const REGISTRO = `Psicóloga · ${CRP}`;
 const TELEFONE = '5531974002976';
-const URL_SITE = 'https://paulohenriquel.github.io/amanda-psicologa/';
+const URL_SITE = 'https://amandasoaresalves.com.br/';
 
 const whatsapp = (mensagem) => `https://wa.me/${TELEFONE}?text=${encodeURIComponent(mensagem)}`;
 const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Gostaria de informações sobre avaliação neuropsicológica.');

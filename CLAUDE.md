@@ -36,7 +36,7 @@ npm test                       # o mesmo, direto
 
 ## Ambientes
 
-- Local: porta 4173 · Produção: https://paulohenriquel.github.io/amanda-psicologa/
+- Local: porta 4173 · Produção: https://amandasoaresalves.com.br/
 - Deploy: GitHub Pages publica a raiz da branch `main` a cada push; merge em
   `main` é deploy.
 - Repo: PauloHenriqueL/amanda-psicologa (merge autônomo com CI verde).
