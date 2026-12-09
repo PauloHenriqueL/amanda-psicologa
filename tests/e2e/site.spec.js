@@ -141,3 +141,28 @@ test('D008_CA1 horário ocupado na agenda aparece desativado', async ({ page }) 
   await expect(page.getByRole('button', { name: '08:00, ocupado' })).toBeDisabled();
   await expect(page.getByRole('button', { name: '09:00' })).toBeEnabled();
 });
+
+for (const [caminho, tema] of [['/avaliacao-tdah-adulto/', 'TDAH'], ['/avaliacao-tea/', 'TEA']]) {
+  test(`D004_CA1 página de ${tema}: título, canônico, CRP, agendamento e Art. 20`, async ({ page, request }) => {
+    const erros = [];
+    page.on('pageerror', (erro) => erros.push(erro.message));
+    await page.goto(caminho);
+
+    await expect(page).toHaveTitle(new RegExp(`${tema}.*Amanda Soares Alves`));
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(tema);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://amandasoaresalves.com.br${caminho}`);
+    await expect(page.locator('footer')).toContainText(`${NOME} · ${REGISTRO}`);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Agendar', exact: true })).toHaveAttribute('href', '/#agendar');
+    await expect(page.getByRole('main').getByRole('link', { name: 'Conversar pelo WhatsApp' })).toHaveAttribute('href', new RegExp(`wa\\.me/${TELEFONE}`));
+
+    const texto = await page.evaluate(() => [document.title, document.body.textContent].join('\n'));
+    expect(texto).not.toMatch(/psicoterapia|supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma|\bcura\b/i);
+
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain(`https://amandasoaresalves.com.br${caminho}`);
+
+    await page.goto('/');
+    await expect(page.locator(`#para-quem a[href="${caminho}"]`)).toBeVisible();
+    expect(erros).toEqual([]);
+  });
+}
