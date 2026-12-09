@@ -123,6 +123,27 @@ a {
     color: var(--bg-dark);
 }
 
+.page-top {
+    margin-top: var(--header-height);
+}
+
+.lista {
+    margin: 16px 0 0;
+    padding-left: 20px;
+    line-height: 1.7;
+}
+
+.lista li + li {
+    margin-top: 8px;
+}
+
+.card-mais {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
 .calendario {
     max-width: 420px;
     margin-top: 24px;

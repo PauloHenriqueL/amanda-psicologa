@@ -4,11 +4,10 @@
 Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-—
+- D-004 Páginas por tema: `/avaliacao-tdah-adulto/` e `/avaliacao-tea/` prontas, com links na home e no sitemap. A página de avaliação infantil espera a Amanda confirmar as idades atendidas (D-005). **Próximo passo:** merge depois que a Amanda ler os textos.
 
 ## Fila (em ordem)
 - D-003 Medição de cliques no WhatsApp e página de privacidade
-- D-004 Páginas por tema (TDAH adulto, TEA, avaliação infantil)
 
 ## Bloqueado (precisa do Paulo)
 - D-005 Completar o texto com as respostas da Amanda: públicos e idades atendidos, etapas e prazos, endereço de atendimento (o JSON-LD está sem `address` até a confirmação) e formação a citar.
