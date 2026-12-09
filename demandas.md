@@ -4,14 +4,13 @@
 Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-—
+- D-002 Domínio próprio `amandasoaresalves.com.br`: DNS configurado no registro.br e domínio salvo no GitHub Pages em 2026-12-09; canonical, Open Graph, dados estruturados, robots e sitemap trocados. **Próximo passo:** merge quando o domínio abrir; depois marcar Enforce HTTPS.
 
 ## Fila (em ordem)
 - D-003 Medição de cliques no WhatsApp e página de privacidade
 - D-004 Páginas por tema (TDAH adulto, TEA, avaliação infantil)
 
 ## Bloqueado (precisa do Paulo)
-- D-002 Domínio próprio (trocar canonical, Open Graph e sitemap): `amandasoaresalves.com.br` registrado em 2026-12-08 no nome da Amanda. Falta apontar o DNS: o painel do registro.br não mostrou edição de zona (só redirecionamento e troca de servidores DNS).
 - D-005 Completar o texto com as respostas da Amanda: públicos e idades atendidos, etapas e prazos, endereço de atendimento (o JSON-LD está sem `address` até a confirmação) e formação a citar.
 
 ## Bugs
