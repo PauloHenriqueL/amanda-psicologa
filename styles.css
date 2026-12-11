@@ -631,6 +631,28 @@ a {
     color: #f2efe8;
 }
 
+/* Redes sociais */
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.redes a,
+.footer a {
+    color: var(--ouro);
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.redes a:hover,
+.footer a:hover {
+    border-color: var(--ouro);
+}
+
 /* Rodapé */
 .footer {
     padding: 2.5rem var(--gutter);
