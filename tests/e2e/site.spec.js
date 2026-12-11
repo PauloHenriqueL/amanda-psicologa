@@ -8,7 +8,6 @@ const URL_SITE = 'https://amandasoaresalves.com.br/';
 
 const whatsapp = (mensagem) => `https://wa.me/${TELEFONE}?text=${encodeURIComponent(mensagem)}`;
 const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Gostaria de informações sobre avaliação neuropsicológica.');
-const WHATSAPP_PROFISSIONAL = whatsapp('Olá, Amanda. Gostaria de encaminhar um paciente para avaliação neuropsicológica.');
 
 const soDigitos = (texto) => texto.replace(/\D/g, '');
 
@@ -17,11 +16,10 @@ test('D001_CA1 WhatsApp aparece na primeira tela e abre com mensagem sobre a ava
 
   const principal = page.getByRole('main');
   await expect(principal.getByRole('link', { name: 'Conversar pelo WhatsApp' })).toBeInViewport();
-  await expect(principal.getByRole('link', { name: 'Falar sobre um encaminhamento' })).toHaveAttribute('href', WHATSAPP_PROFISSIONAL);
 
   const links = await page.locator('a[href*="wa.me"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(links.filter((link) => link === WHATSAPP_PACIENTE)).toHaveLength(4);
-  expect(links.filter((link) => link !== WHATSAPP_PACIENTE && !link.includes(encodeURIComponent('Quero marcar uma sessão')))).toEqual([WHATSAPP_PROFISSIONAL]);
+  expect(links.filter((link) => link !== WHATSAPP_PACIENTE && !link.includes(encodeURIComponent('Quero marcar uma sessão')))).toEqual([]);
 });
 
 test('D001_CA2 nome completo e CRP no cabeçalho e no rodapé', async ({ page }) => {
@@ -33,7 +31,7 @@ test('D001_CA2 nome completo e CRP no cabeçalho e no rodapé', async ({ page })
   await expect(page.getByRole('contentinfo')).toContainText(`${NOME} · ${REGISTRO}`);
 });
 
-test('D001_CA3 só avaliação é oferecida e o texto respeita o Art. 20', async ({ page }) => {
+test('D001_CA3 avaliação e psicoterapia e o texto respeita o Art. 20', async ({ page }) => {
   await page.goto('/');
 
   // textContent, não innerText: innerText ignora as respostas das perguntas fechadas.
@@ -45,18 +43,17 @@ test('D001_CA3 só avaliação é oferecida e o texto respeita o Art. 20', async
       ...Array.from(document.querySelectorAll('meta[content]'), (meta) => meta.content),
     ].join('\n'),
   );
-  await expect(page.locator('#profissionais')).toContainText('segue em acompanhamento com quem o encaminhou');
-  expect(texto).not.toMatch(/psicoterapia|supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma/i);
+  expect(texto).not.toMatch(/supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma/i);
 });
 
 test('D001_CA4 título, descrição, dados estruturados, robots e sitemap', async ({ page, request }) => {
   await page.goto('/');
 
-  await expect(page).toHaveTitle(`Avaliação Neuropsicológica em BH | ${NOME}`);
+  await expect(page).toHaveTitle(`Avaliação Neuropsicológica e Psicoterapia em BH | ${NOME}`);
   const descricao = await page.locator('meta[name="description"]').getAttribute('content');
   expect(descricao).toContain('Belo Horizonte');
   expect(descricao.length).toBeLessThanOrEqual(160);
-  await expect(page.locator('h1')).toHaveText('Avaliação neuropsicológica em Belo Horizonte');
+  await expect(page.locator('h1')).toHaveText('Avaliação neuropsicológica e Psicoterapia');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', URL_SITE);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', URL_SITE);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${URL_SITE}img/og.jpg`);
@@ -156,7 +153,7 @@ for (const [caminho, tema] of [['/avaliacao-tdah-adulto/', 'TDAH'], ['/avaliacao
     await expect(page.getByRole('main').getByRole('link', { name: 'Conversar pelo WhatsApp' })).toHaveAttribute('href', new RegExp(`wa\\.me/${TELEFONE}`));
 
     const texto = await page.evaluate(() => [document.title, document.body.textContent].join('\n'));
-    expect(texto).not.toMatch(/psicoterapia|supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma|\bcura\b/i);
+    expect(texto).not.toMatch(/supervisão|neuropsicóloga|especialista|R\$|diagnósticos precisos|transforma|\bcura\b/i);
 
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain(`https://amandasoaresalves.com.br${caminho}`);
