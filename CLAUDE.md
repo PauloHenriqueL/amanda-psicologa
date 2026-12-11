@@ -24,12 +24,16 @@ npm test                       # o mesmo, direto
   e CRP sempre visíveis; sem preço, depoimento, promessa de resultado ou
   título que a profissional não tenha.
 - Nenhum dado de paciente no repositório, que é público.
-- Sem dependência em produção: a página carrega só os próprios arquivos e as
-  fontes do Google.
+- Sem dependência em produção: a página carrega só os próprios arquivos, as
+  fontes do Google e, só depois do aceite no aviso de cookies, o Google
+  Analytics (`medicao.js`).
+- LGPD: nada vai ao Google Analytics antes do aceite, e nenhum evento leva
+  dado pessoal (nome, telefone, texto da mensagem). Mudou o que é medido,
+  atualize `privacidade/index.html`.
 
 ## Arquitetura
 
-`index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem framework nem biblioteca; o único JS é o script pequeno do calendário de agendamento, sem dependência externa.
+`index.html` (conteúdo e dados estruturados), `styles.css` e `img/`. Sem framework nem biblioteca; JS: o script do calendário de agendamento e `medicao.js` (aviso de cookies, Google Analytics `G-G0PDJN79SP` e o evento `clique_whatsapp`, com os parâmetros `botao` e `pagina`), carregado em todas as páginas.
 `_config.yml` lista o que o GitHub Pages não publica.
 
 **Agenda ocupada:** `agenda-ocupada.json` é uma lista de horários já marcados, no formato `"AAAA-MM-DD HH:MM"` (ex.: `["2026-12-09 09:00"]`). O calendário mostra esses horários em cinza. Quem confirma uma sessão pelo WhatsApp acrescenta o horário aqui. Só horários reais: nada de marcar horário livre como ocupado.
