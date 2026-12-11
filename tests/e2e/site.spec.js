@@ -7,7 +7,7 @@ const TELEFONE = '5531974002976';
 const URL_SITE = 'https://amandasoaresalves.com.br/';
 
 const whatsapp = (mensagem) => `https://wa.me/${TELEFONE}?text=${encodeURIComponent(mensagem)}`;
-const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Vim pelo site e gostaria de informações sobre avaliação neuropsicológica.');
+const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Vim pelo site e gostaria de informações sobre seus serviços.');
 
 const soDigitos = (texto) => texto.replace(/\D/g, '');
 
