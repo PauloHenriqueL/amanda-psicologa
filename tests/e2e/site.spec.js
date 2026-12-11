@@ -7,7 +7,7 @@ const TELEFONE = '5531974002976';
 const URL_SITE = 'https://amandasoaresalves.com.br/';
 
 const whatsapp = (mensagem) => `https://wa.me/${TELEFONE}?text=${encodeURIComponent(mensagem)}`;
-const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Gostaria de informações sobre avaliação neuropsicológica.');
+const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Vim pelo site e gostaria de informações sobre avaliação neuropsicológica.');
 
 const soDigitos = (texto) => texto.replace(/\D/g, '');
 
@@ -19,7 +19,7 @@ test('D001_CA1 WhatsApp aparece na primeira tela e abre com mensagem sobre a ava
 
   const links = await page.locator('a[href*="wa.me"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(links.filter((link) => link === WHATSAPP_PACIENTE)).toHaveLength(4);
-  expect(links.filter((link) => link !== WHATSAPP_PACIENTE && !link.includes(encodeURIComponent('Quero marcar uma sessão')))).toEqual([]);
+  expect(links.filter((link) => link !== WHATSAPP_PACIENTE && !link.includes(encodeURIComponent('quero marcar uma sessão')))).toEqual([]);
 });
 
 test('D001_CA2 nome completo e CRP no cabeçalho e no rodapé', async ({ page }) => {
@@ -122,7 +122,7 @@ test('D007_CA1 calendário mostra só os dias de atendimento e monta o WhatsApp 
 
   const href = await botao.getAttribute('href');
   expect(href).toContain('wa.me/5531974002976');
-  expect(decodeURIComponent(href)).toMatch(/Quero marcar uma sessão para ((segunda|terça|quarta|quinta|sexta)-feira|sábado), \d+\/\d+ às 09:00\./);
+  expect(decodeURIComponent(href)).toMatch(/Vim pelo site e quero marcar uma sessão para ((segunda|terça|quarta|quinta|sexta)-feira|sábado), \d+\/\d+ às 09:00\./);
 });
 
 test('D008_CA1 horário ocupado na agenda aparece desativado', async ({ page }) => {
