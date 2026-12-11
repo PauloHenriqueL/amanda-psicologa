@@ -139,7 +139,7 @@ test('D008_CA1 horário ocupado na agenda aparece desativado', async ({ page }) 
   await expect(page.getByRole('button', { name: '09:00' })).toBeEnabled();
 });
 
-for (const [caminho, tema] of [['/avaliacao-tdah-adulto/', 'TDAH'], ['/avaliacao-tea/', 'TEA']]) {
+for (const [caminho, tema] of [['/avaliacao-tdah/', 'TDAH'], ['/avaliacao-tea/', 'TEA']]) {
   test(`D004_CA1 página de ${tema}: título, canônico, CRP, agendamento e Art. 20`, async ({ page, request }) => {
     const erros = [];
     page.on('pageerror', (erro) => erros.push(erro.message));
