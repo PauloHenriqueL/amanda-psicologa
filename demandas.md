@@ -4,12 +4,7 @@
 Site posicionado em avaliação neuropsicológica e psicoterapia, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
-- D-003 Medição de cliques no WhatsApp e página de privacidade
-  - Branch: `d003-medicao-privacidade`
-  - Feito: `medicao.js` (aviso de cookies, GA4 só após aceite, evento `clique_whatsapp` sem dado pessoal), página `/privacidade/`, link no rodapé das páginas, testes D003_CA1 a CA4 (desktop e celular).
-  - Critérios de aceite: CA1 sem escolha, aviso visível e nada do Google carregado; CA2 aceite carrega `G-G0PDJN79SP` e o clique no WhatsApp gera `clique_whatsapp` com `botao` e `pagina`, nada mais; CA3 recusa vale em todas as páginas e nada carrega; CA4 política no rodapé de todas as páginas, com o link do Google e o botão para mudar a escolha.
-  - Próximo passo: o Paulo e a Amanda aprovam o texto da política no PR; depois, merge e conferir no Analytics (Tempo real) que as visitas chegam.
-  - Bloqueio: aprovação do texto da política de privacidade.
+—
 
 ## Fila (em ordem)
 - D-004b Página de avaliação infantil: espera a Amanda confirmar as idades atendidas (D-005).
@@ -33,6 +28,7 @@ Site posicionado em avaliação neuropsicológica e psicoterapia, com o WhatsApp
 - D-011 Detalhes bordô, logo no cabeçalho e ícone da aba — PR #10 — 2026-12-11
 - D-012 Mensagens do WhatsApp com "Vim pelo site" — PR #11 — 2026-12-11
 - D-013 Botões da página inicial pedem informações sobre os serviços — PR #12 — 2026-12-11
+- D-003 Medição de cliques no WhatsApp e página de privacidade — PR #13 — 2026-12-11
 
 ## Decisões
 - 2026-12-08 Horário ocupado é marcado à mão em `agenda-ocupada.json` depois que a Amanda confirma pelo WhatsApp. Clicar em Agendar não bloqueia o horário (a pessoa pode não mandar a mensagem) e o site é estático. Recusado: marcar horários livres como ocupados para parecer movimento, porque engana o paciente.
