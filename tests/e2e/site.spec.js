@@ -11,6 +11,11 @@ const WHATSAPP_PACIENTE = whatsapp('Olá, Amanda. Vim pelo site e gostaria de in
 
 const soDigitos = (texto) => texto.replace(/\D/g, '');
 
+// Visitante que já respondeu ao aviso de cookies: o aviso não cobre a página.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('consentimento-cookies', 'recusado'));
+});
+
 test('D001_CA1 WhatsApp aparece na primeira tela e abre com mensagem sobre a avaliação', async ({ page }) => {
   await page.goto('/');
 
