@@ -934,13 +934,6 @@ button:focus-visible {
     color: #e9c9b8;
 }
 
-.logo-contato {
-    display: block;
-    width: min(260px, 70%);
-    height: auto;
-    margin-bottom: 2rem;
-}
-
 .footer {
     background-color: var(--vinho-escuro);
     border-top-color: var(--bordo);
