@@ -25,6 +25,7 @@ Site posicionado em avaliação neuropsicológica e psicoterapia, com o WhatsApp
 - D-004 Páginas de TDAH em adultos e de TEA — PR #7 — 2026-12-09
 - D-009 Novo visual, psicoterapia (TCC), animações, Instagram e LinkedIn — PR #8 — 2026-12-10
 - D-010 Página de TDAH para todas as idades — PR #9 — 2026-12-11
+- D-011 Detalhes bordô, logo no cabeçalho e ícone da aba — PR #10 — 2026-12-11
 
 ## Decisões
 - 2026-12-08 Horário ocupado é marcado à mão em `agenda-ocupada.json` depois que a Amanda confirma pelo WhatsApp. Clicar em Agendar não bloqueia o horário (a pessoa pode não mandar a mensagem) e o site é estático. Recusado: marcar horários livres como ocupados para parecer movimento, porque engana o paciente.
