@@ -826,3 +826,116 @@ button:focus-visible {
         top: 0;
     }
 }
+
+/* Detalhes bordô e logo */
+:root {
+    --bordo: #7A1C27;
+    --bordo-claro: #921F45;
+    --vinho: #571216;
+    --vinho-escuro: #3d0c10;
+}
+
+.brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.brand-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-logo {
+    width: auto;
+    height: 40px;
+}
+
+.header {
+    border-bottom: 2px solid var(--bordo);
+}
+
+.label::before,
+.js .label[data-revela].visto::before {
+    background-color: var(--bordo);
+}
+
+.section .label {
+    color: var(--bordo);
+}
+
+.hero .label,
+.section-dark .label {
+    color: #e9c9b8;
+}
+
+.hero .label::before,
+.section-dark .label::before,
+.js .section-dark .label[data-revela].visto::before {
+    background-color: var(--ouro);
+}
+
+.steps li::before {
+    color: var(--bordo);
+}
+
+.card {
+    border-top: 3px solid var(--bordo);
+}
+
+.card:hover {
+    border-color: var(--bordo);
+    box-shadow: 0 14px 30px rgba(122, 28, 39, 0.14);
+}
+
+.card-mais,
+.faq summary::before {
+    color: var(--bordo);
+}
+
+.destaque-tcc {
+    border-left-color: var(--bordo);
+}
+
+.section .btn-secondary {
+    border-color: var(--bordo);
+    color: var(--bordo);
+}
+
+.section .btn-secondary:hover {
+    background-color: rgba(122, 28, 39, 0.08);
+    box-shadow: 0 8px 20px rgba(122, 28, 39, 0.18);
+}
+
+.cal-dia[aria-pressed="true"],
+.hora[aria-pressed="true"] {
+    background-color: var(--bordo);
+    border-color: var(--bordo);
+    color: #fff;
+}
+
+.cal-nav {
+    color: var(--bordo);
+}
+
+.section-dark {
+    background-color: var(--vinho);
+}
+
+.section-dark .card {
+    background-color: var(--vinho-escuro);
+    border-color: rgba(255, 255, 255, 0.12);
+    border-top-color: var(--ouro);
+}
+
+.section-dark .lead,
+.section-dark .card p,
+.section-dark .address {
+    color: #e9c9b8;
+}
+
+.footer {
+    background-color: var(--vinho-escuro);
+    border-top-color: var(--bordo);
+    color: #e9c9b8;
+}
