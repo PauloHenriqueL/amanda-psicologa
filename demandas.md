@@ -1,7 +1,7 @@
 # Demandas — amanda-psicologa
 
 ## Objetivo atual
-Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e legível para o Google.
+Site posicionado em avaliação neuropsicológica e psicoterapia, com o WhatsApp a um toque e legível para o Google.
 
 ## Em andamento
 - D-004b Página de avaliação infantil: espera a Amanda confirmar as idades atendidas (D-005).
@@ -23,6 +23,7 @@ Site posicionado em avaliação neuropsicológica, com o WhatsApp a um toque e l
 - D-008 Horários do Google, horários ocupados e bairro no lugar do endereço — PR #5 — 2026-12-08
 - D-002 Domínio próprio amandasoaresalves.com.br — PR #6 — 2026-12-09
 - D-004 Páginas de TDAH em adultos e de TEA — PR #7 — 2026-12-09
+- D-009 Novo visual, psicoterapia (TCC), animações, Instagram e LinkedIn — PR #8 — 2026-12-10
 
 ## Decisões
 - 2026-12-08 Horário ocupado é marcado à mão em `agenda-ocupada.json` depois que a Amanda confirma pelo WhatsApp. Clicar em Agendar não bloqueia o horário (a pessoa pode não mandar a mensagem) e o site é estático. Recusado: marcar horários livres como ocupados para parecer movimento, porque engana o paciente.
