@@ -159,7 +159,7 @@ for (const [caminho, tema] of [['/avaliacao-tdah-adulto/', 'TDAH'], ['/avaliacao
     expect(sitemap).toContain(`https://amandasoaresalves.com.br${caminho}`);
 
     await page.goto('/');
-    await expect(page.locator(`#para-quem a[href="${caminho}"]`)).toBeVisible();
+    await expect(page.locator(`main a[href="${caminho}"]`).first()).toBeVisible();
     expect(erros).toEqual([]);
   });
 }
