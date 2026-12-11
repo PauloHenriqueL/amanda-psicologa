@@ -7,6 +7,7 @@ Site posicionado em avaliação neuropsicológica e psicoterapia, com o WhatsApp
 —
 
 ## Fila (em ordem)
+- D-014 Bloco bordô no meio da página: a Amanda gostou da faixa verde-escura do site do João (seção "Áreas", https://paulohenriquel.github.io/joao-guedes-odontologia/#areas: fundo de ponta a ponta, texto claro, cartões em grade com linhas finas) e quer uma faixa assim em bordô no dela. Usar as cores que já existem (`--bordo` #7A1C27, `--vinho` #571216). Confirmar com ela qual seção vira o bloco (sugestão: "Quando procurar a avaliação") e conferir o contraste do texto claro e dos detalhes dourados sobre o bordô.
 - D-004b Página de avaliação infantil: espera a Amanda confirmar as idades atendidas (D-005).
 
 ## Bloqueado (precisa do Paulo)
